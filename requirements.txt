@@ -1,0 +1,4 @@
+# Project Python dependencies
+# Add your dashboard packages below (e.g., streamlit, pandas, yfinance, plotly)
+# or export them from your virtual environment with:
+#   pip freeze > requirements.txt
