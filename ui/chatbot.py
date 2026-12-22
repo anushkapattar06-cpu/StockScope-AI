@@ -105,9 +105,6 @@ _PUBLIC_RESTRICTED_KEYWORDS = (
     "my account",
     "saved chat",
     "admin",
-    "where should i invest",
-    "should i buy",
-    "should i sell",
 )
 
 

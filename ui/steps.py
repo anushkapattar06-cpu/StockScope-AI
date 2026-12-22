@@ -232,12 +232,28 @@ def _compute_company_bundle_cached(
     rec = _build_beginner_recommendation(quote.latest_close, hybrid, risk_info, features.iloc[-1])
 
     latest_feat = features.iloc[-1]
+    first_close = float(stock_data["Close"].iloc[0])
+    total_ret_pct = ((quote.latest_close / first_close) - 1.0) * 100.0 if first_close else 0.0
+    span_years = max(
+        (pd.Timestamp(stock_data.index[-1]) - pd.Timestamp(stock_data.index[0])).days / 365.25,
+        1e-6,
+    )
+    cagr_pct = (((quote.latest_close / first_close) ** (1.0 / span_years)) - 1.0) * 100.0 if first_close > 0 else 0.0
+
     terminal_ctx = {
         "active_stock": {
             "symbol": quote.symbol,
             "name": quote.company_name,
             "currency": quote.currency,
             "as_of_date": str(quote.as_of_date),
+            "history_start_date": str(pd.Timestamp(stock_data.index[0]).date()),
+            "history_end_date": str(quote.as_of_date),
+            "session_count": quote.session_count,
+            "period_low": round(quote.period_low, 2),
+            "period_high": round(quote.period_high, 2),
+            "first_close": round(first_close, 2),
+            "total_return_pct": round(total_ret_pct, 2),
+            "annualized_return_pct": round(cagr_pct, 2),
             "data_source": data_source,
             "latest_close": round(quote.latest_close, 2),
             "day_change_pct": round(quote.day_change_pct, 2),
