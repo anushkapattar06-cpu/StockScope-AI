@@ -92,7 +92,7 @@ def render_profile_page(current_user: dict[str, Any]) -> tuple[str | None, bool]
         st.markdown(
             f'<div class="ss-bento-card" style="margin-bottom:0.6rem;">'
             f'<div class="ss-kpi-label">Account Snapshot</div>'
-            f'<div class="ss-kpi-sub" style="margin-top:0.45rem; font-size:0.88rem; color:#CBD5E1; line-height:1.9;">'
+            f'<div class="ss-kpi-sub" style="margin-top:0.45rem; font-size:0.88rem; color:#4E4B45; line-height:1.9;">'
             f'Saved Watchlist Stocks: <strong>{len(watchlist)}</strong><br>'
             f'Portfolio Holdings: <strong>{len(holdings)}</strong><br>'
             f'Downloaded PDF Reports: <strong>{len(reports)}</strong><br>'

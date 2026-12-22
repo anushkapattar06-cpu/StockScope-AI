@@ -84,7 +84,7 @@ def render_model_performance_page() -> None:
                 name="RMSE (₹)",
                 x=["Random Forest", "LSTM", "Hybrid"],
                 y=[rf_m.get("rmse", 0), lstm_m.get("rmse", 0), hyb_m.get("rmse", 0)],
-                marker_color="#10B981",
+                marker_color="#C5A253",
             ),
         ]
     )

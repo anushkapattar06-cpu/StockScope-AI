@@ -49,14 +49,14 @@ def render_public_hero_showcase(
             for i, (x, y) in enumerate(pts)
         )
         area_d = f"{line_d} L {w:.1f} {h:.1f} L 0 {h:.1f} Z"
-        tone_color = "#10B981" if pct >= 0 else "#EF4444"
+        tone_color = "#16865B" if pct >= 0 else "#D9534F"
         chart_meta = f"{html_escape(symbol)} · {first_dt} – {last_dt}"
         chart_price = f"₹{last_close:,.2f}"
         chart_pct = f"{pct:+.2f}% (60D)"
     else:
         line_d = ""
         area_d = ""
-        tone_color = "#10B981"
+        tone_color = "#16865B"
         chart_meta = "No cached history"
         chart_price = "—"
         chart_pct = "—"
@@ -66,34 +66,34 @@ def render_public_hero_showcase(
 <html><head><meta charset="utf-8"><style>
   * {{ box-sizing: border-box; }}
   html, body {{
-    margin: 0; padding: 0; background: transparent; color: #F1F5F9;
+    margin: 0; padding: 0; background: transparent; color: #252525;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }}
   .hero {{
     position: relative;
     overflow: hidden;
     border-radius: 20px;
-    border: 1px solid rgba(16, 185, 129, 0.22);
-    background: linear-gradient(135deg, #0D1319 0%, #0B1414 50%, #0E151E 100%);
+    border: 1px solid #EAE4D8;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF9F6 55%, #F6F1E5 100%);
     padding: 24px 26px 20px;
     height: {height - 4}px;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 10px 32px rgba(37, 37, 37, 0.06);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
-  /* 1. Slow-moving emerald gradient orbs */
+  /* 1. Slow-moving champagne-gold ambient orbs */
   .orb {{
     position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; z-index: 0;
   }}
   .orb-1 {{
     width: 240px; height: 240px; top: -70px; right: 18%;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.28), transparent 70%);
+    background: radial-gradient(circle, rgba(216, 193, 138, 0.36), transparent 70%);
     animation: drift1 14s ease-in-out infinite alternate;
   }}
   .orb-2 {{
     width: 200px; height: 200px; bottom: -80px; left: 8%;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+    background: radial-gradient(circle, rgba(197, 162, 83, 0.22), transparent 70%);
     animation: drift2 18s ease-in-out infinite alternate;
   }}
   @keyframes drift1 {{
@@ -114,30 +114,31 @@ def render_public_hero_showcase(
     display: inline-flex; align-items: center; gap: 7px;
     font-family: "JetBrains Mono", ui-monospace, monospace;
     font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #10B981; margin-bottom: 10px;
+    color: #9E7D34; margin-bottom: 10px;
     animation: revealUp 560ms cubic-bezier(0.22,1,0.36,1) both;
   }}
   .dot {{
-    width: 7px; height: 7px; border-radius: 50%; background: #10B981;
-    box-shadow: 0 0 10px #10B981;
+    width: 7px; height: 7px; border-radius: 50%; background: #C5A253;
+    box-shadow: 0 0 8px rgba(197, 162, 83, 0.65);
   }}
   /* 2. Smooth headline reveal */
   h1 {{
     margin: 0 0 8px;
+    color: #252525;
     font-size: 27px; line-height: 1.18; letter-spacing: -0.03em; font-weight: 700;
     animation: revealUp 680ms cubic-bezier(0.22,1,0.36,1) 60ms both;
   }}
-  /* 3. Subtle animated emerald glow on key words */
+  /* 3. Subtle champagne-gold highlight on key words */
   .glow-word {{
-    color: #34D399;
+    color: #A88435;
     animation: textGlow 4.2s ease-in-out infinite;
   }}
   @keyframes textGlow {{
-    0%, 100% {{ text-shadow: 0 0 8px rgba(16, 185, 129, 0.28); }}
-    50%      {{ text-shadow: 0 0 20px rgba(16, 185, 129, 0.62); }}
+    0%, 100% {{ text-shadow: 0 0 6px rgba(197, 162, 83, 0.16); }}
+    50%      {{ text-shadow: 0 0 16px rgba(197, 162, 83, 0.35); }}
   }}
   .sub {{
-    margin: 0; color: #94A3B8; font-size: 13.5px; line-height: 1.55; max-width: 540px;
+    margin: 0; color: #77736B; font-size: 13.5px; line-height: 1.55; max-width: 540px;
     animation: revealUp 720ms cubic-bezier(0.22,1,0.36,1) 140ms both;
   }}
   @keyframes revealUp {{
@@ -150,10 +151,11 @@ def render_public_hero_showcase(
     position: relative;
     border-radius: 16px;
     padding: 14px 16px 12px;
-    background: rgba(17, 22, 29, 0.70);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    border: 1px solid #EAE4D8;
+    box-shadow: 0 6px 20px rgba(37, 37, 37, 0.05);
     animation: revealUp 720ms cubic-bezier(0.22,1,0.36,1) 180ms both;
   }}
   .orbit-wrap {{
@@ -161,26 +163,26 @@ def render_public_hero_showcase(
   }}
   .ring {{
     position: absolute; inset: 0; border-radius: 50%;
-    border: 1px dashed rgba(16, 185, 129, 0.42);
+    border: 1px dashed rgba(197, 162, 83, 0.55);
     animation: spin 16s linear infinite;
   }}
   .ring::after {{
     content: ""; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px;
-    border-radius: 50%; background: #10B981; box-shadow: 0 0 10px #10B981;
+    border-radius: 50%; background: #C5A253; box-shadow: 0 0 8px rgba(197, 162, 83, 0.7);
   }}
   .ring-core {{
     position: absolute; inset: 17px; border-radius: 50%;
     display: grid; place-items: center;
-    background: rgba(16, 185, 129, 0.16);
-    border: 1px solid rgba(16, 185, 129, 0.5);
-    color: #34D399; font-size: 12px; font-weight: 700;
+    background: linear-gradient(135deg, #FAF5E8, #F2E5C6);
+    border: 1px solid #D8C18A;
+    color: #9E7D34; font-size: 12px; font-weight: 700;
   }}
   @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
 
   .v-head {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; padding-right: 32px; }}
-  .v-price {{ font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: #F1F5F9; }}
+  .v-price {{ font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: #252525; }}
   .v-pct {{ font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; color: {tone_color}; }}
-  .v-meta {{ font-size: 10.5px; color: #94A3B8; margin-top: 2px; }}
+  .v-meta {{ font-size: 10.5px; color: #77736B; margin-top: 2px; }}
   .line-draw {{
     stroke-dasharray: 900; stroke-dashoffset: 900;
     animation: draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
@@ -197,25 +199,26 @@ def render_public_hero_showcase(
   .spot-card {{
     position: relative; overflow: hidden;
     border-radius: 13px; padding: 10px 12px;
-    background: rgba(17, 22, 29, 0.68);
+    background: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    transition: border-color 220ms ease, transform 220ms ease;
+    border: 1px solid #EAE4D8;
+    transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
     animation: revealUp 680ms cubic-bezier(0.22,1,0.36,1) 220ms both;
   }}
   .spot-card:hover {{
-    border-color: rgba(16, 185, 129, 0.45);
+    border-color: #C5A253;
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(197, 162, 83, 0.12);
   }}
   .spot-card::before {{
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.22), transparent 65%);
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(216, 193, 138, 0.24), transparent 65%);
     transition: opacity 220ms ease;
   }}
   .spot-card:hover::before {{ opacity: 1; }}
-  .spot-title {{ font-size: 12px; font-weight: 600; color: #F1F5F9; margin-bottom: 2px; position: relative; }}
-  .spot-desc {{ font-size: 11px; color: #94A3B8; position: relative; }}
+  .spot-title {{ font-size: 12px; font-weight: 600; color: #252525; margin-bottom: 2px; position: relative; }}
+  .spot-desc {{ font-size: 11px; color: #77736B; position: relative; }}
 
   @media (max-width: 720px) {{
     .top-row {{ grid-template-columns: 1fr; }}

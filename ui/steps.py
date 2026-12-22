@@ -453,9 +453,9 @@ def render_step_home() -> tuple[str | None, bool]:
     if recent:
         ai_rows_html = "".join(
             f'<div style="display:flex; justify-content:space-between; align-items:center; padding:0.42rem 0; border-bottom:1px solid rgba(148,163,184,0.1);">'
-            f'<span style="color:#F1F5F9; font-size:0.86rem; font-weight:600;">{html_escape(str(r["symbol"]))}'
-            f'<span style="color:#94A3B8; font-weight:400;"> · {html_escape(str(r["as_of_date"]))}</span></span>'
-            f'<span style="font-family:var(--ss-mono); font-size:0.8rem; color:#10B981;">'
+            f'<span style="color:#252525; font-size:0.86rem; font-weight:600;">{html_escape(str(r["symbol"]))}'
+            f'<span style="color:#77736B; font-weight:400;"> · {html_escape(str(r["as_of_date"]))}</span></span>'
+            f'<span style="font-family:var(--ss-mono); font-size:0.8rem; color:#9E7D34;">'
             f'{html_escape(str(r["recommendation"] or "N/A"))} · ₹{float(r["hybrid_pred"]):,.2f}</span>'
             f'</div>'
             for r in recent
@@ -605,7 +605,7 @@ def render_step_overview(bundle: dict[str, Any]) -> None:
           <div>
             <div class="ss-quote-symbol">{html_escape(quote.symbol)} · {html_escape(profile.exchange)} · {html_escape(profile.sector)}</div>
             <div class="ss-quote-name">{html_escape(quote.company_name)}</div>
-            <div style="color:#8B9BB4; font-size:0.78rem; margin-top:0.2rem;">
+            <div style="color:#77736B; font-size:0.78rem; margin-top:0.2rem;">
               Latest available market data as of <strong>{quote.as_of_date}</strong> · {html_escape(bundle['data_source'])}
             </div>
           </div>
@@ -631,11 +631,11 @@ def render_step_overview(bundle: dict[str, Any]) -> None:
     )
     hyb_trained = (bundle["hybrid"].metadata or {}).get("trained_at", "N/A")
     st.markdown(
-        f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem; margin-bottom:0.55rem; font-size:0.78rem; color:#94A3B8;">'
+        f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem; margin-bottom:0.55rem; font-size:0.78rem; color:#77736B;">'
         f'{fresh_badge}'
-        f'<span>Last market date: <strong style="color:#F1F5F9;">{quote.as_of_date}</strong></span>'
-        f'<span>· Source: <strong style="color:#F1F5F9;">{html_escape(bundle["data_source"])}</strong></span>'
-        f'<span>· Model trained: <strong style="color:#F1F5F9;">{html_escape(str(hyb_trained)[:10])}</strong></span>'
+        f'<span>Last market date: <strong style="color:#252525;">{quote.as_of_date}</strong></span>'
+        f'<span>· Source: <strong style="color:#252525;">{html_escape(bundle["data_source"])}</strong></span>'
+        f'<span>· Model trained: <strong style="color:#252525;">{html_escape(str(hyb_trained)[:10])}</strong></span>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -814,7 +814,7 @@ def render_step_forecasting(bundle: dict[str, Any]) -> None:
           </div>
           <div class="ss-bento-card highlight">
             <div class="ss-kpi-label">Final Hybrid Ensemble ({hybrid.horizon_days}D)</div>
-            <div class="ss-quote-price" style="font-size:1.55rem; color:#00E676;">{currency}{hybrid.hybrid_horizon_final:,.2f}</div>
+            <div class="ss-quote-price" style="font-size:1.55rem; color:#9E7D34;">{currency}{hybrid.hybrid_horizon_final:,.2f}</div>
             <div class="ss-kpi-val {_tone(hyb_pct)}" style="font-size:0.9rem; margin-top:0.35rem;">{hyb_pct:+.2f}% vs latest close ({currency}{quote.latest_close:,.2f})</div>
             <div class="ss-kpi-sub">Next day: {currency}{hybrid.hybrid_next_day:,.2f}</div>
           </div>
@@ -1009,8 +1009,8 @@ def render_step_risk(bundle: dict[str, Any]) -> None:
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem;">
             <div>
               <div class="ss-kpi-label">Overall Volatility Risk Level</div>
-              <div style="font-size:1.45rem; font-weight:750; color:#F8FAFC; margin-top:0.2rem;">{html_escape(level)} Risk</div>
-              <div style="color:#CBD5E1; font-size:0.88rem; margin-top:0.35rem;">{html_escape(why_text)}</div>
+              <div style="font-size:1.45rem; font-weight:750; color:#252525; margin-top:0.2rem;">{html_escape(level)} Risk</div>
+              <div style="color:#4E4B45; font-size:0.88rem; margin-top:0.35rem;">{html_escape(why_text)}</div>
             </div>
             <span class="ss-badge {badge_cls}" style="font-size:0.85rem; padding:0.35rem 0.8rem;">Realized Volatility Band</span>
           </div>
@@ -1080,7 +1080,7 @@ def render_step_recommendation(bundle: dict[str, Any]) -> None:
           <div>
             <div class="ss-kpi-label">{html_escape(quote.company_name)} ({html_escape(quote.symbol)})</div>
             <div class="ss-rec-label {tone}">{html_escape(label)}</div>
-            <div style="color:#CBD5E1; font-size:0.9rem; margin-top:0.35rem; max-width:650px;">
+            <div style="color:#4E4B45; font-size:0.9rem; margin-top:0.35rem; max-width:650px;">
               Based on the collaborative Random Forest + LSTM forecast, recent momentum indicators, and realized volatility risk.
             </div>
           </div>
@@ -1121,7 +1121,7 @@ def render_step_recommendation(bundle: dict[str, Any]) -> None:
         f"""
         <div class="ss-bento-card">
           <div class="ss-kpi-label">Signal Summary ({html_escape(label)})</div>
-          <ul style="margin:0.45rem 0 0.25rem 1.2rem; color:#CBD5E1; line-height:1.65;">{bullets}</ul>
+          <ul style="margin:0.45rem 0 0.25rem 1.2rem; color:#4E4B45; line-height:1.65;">{bullets}</ul>
         </div>
         """,
         unsafe_allow_html=True,
@@ -1255,7 +1255,7 @@ def render_step_summary(bundle: dict[str, Any]) -> None:
         </div>
         <div class="ss-bento-card" style="margin-bottom:0.9rem;">
           <div class="ss-kpi-label">Key Takeaway</div>
-          <p style="margin:0.4rem 0 0; color:#CBD5E1; line-height:1.6;">{html_escape(str(rec['explanation']))}</p>
+          <p style="margin:0.4rem 0 0; color:#4E4B45; line-height:1.6;">{html_escape(str(rec['explanation']))}</p>
         </div>
         """,
         unsafe_allow_html=True,

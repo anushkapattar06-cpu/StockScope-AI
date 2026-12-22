@@ -12,16 +12,16 @@ from plotly.subplots import make_subplots
 from model_training import ForecastResult
 from services.portfolio_engine import EvaluatedHolding
 
-_BG_PLOT = "#11161D"
-_GRID = "rgba(148, 163, 184, 0.09)"
-_ZERO = "rgba(148, 163, 184, 0.22)"
-_TEXT = "#CBD5E1"
-_TEXT_BRIGHT = "#F1F5F9"
-_GREEN = "#10B981"
-_RED = "#EF4444"
-_CYAN = "#38BDF8"
-_AMBER = "#F59E0B"
-_MUTED = "#94A3B8"
+_BG_PLOT = "#FFFFFF"
+_GRID = "rgba(197, 162, 83, 0.14)"
+_ZERO = "rgba(119, 115, 107, 0.25)"
+_TEXT = "#252525"
+_TEXT_BRIGHT = "#252525"
+_GREEN = "#16865B"
+_RED = "#D9534F"
+_CYAN = "#C5A253"
+_AMBER = "#B8892E"
+_MUTED = "#77736B"
 
 
 def _apply_terminal_layout(
@@ -50,9 +50,9 @@ def _apply_terminal_layout(
         margin=dict(l=56, r=20, t=60 if title else 34, b=46 if showlegend else 28),
         hovermode=hovermode,
         hoverlabel=dict(
-            bgcolor="#0F1722",
-            bordercolor="#2A394D",
-            font=dict(color=_TEXT_BRIGHT, size=11, family="JetBrains Mono, monospace"),
+            bgcolor="#FFFFFF",
+            bordercolor="#D8C18A",
+            font=dict(color="#252525", size=11, family="JetBrains Mono, monospace"),
         ),
         showlegend=showlegend,
         legend=dict(
@@ -441,7 +441,7 @@ def build_confusion_matrix_heatmap(
             z=matrix,
             x=list(categories),
             y=list(categories),
-            colorscale=[[0, "#0C1016"], [0.5, "#114B46"], [1, "#00E676"]],
+            colorscale=[[0, "#FAF9F6"], [0.5, "#D8C18A"], [1, "#16865B"]],
             text=matrix,
             texttemplate="%{text}",
             textfont=dict(color=_TEXT_BRIGHT, size=13, family="JetBrains Mono, monospace"),
@@ -487,7 +487,7 @@ def build_portfolio_allocation_chart(holdings: Sequence[EvaluatedHolding]) -> go
     """Plot portfolio allocation donut chart."""
     labels = [f"{h.symbol}" for h in holdings]
     values = [h.current_value for h in holdings]
-    palette = ["#00E676", "#38BDF8", "#F59E0B", "#A78BFA", "#FF4D6D", "#2DD4BF"]
+    palette = ["#C5A253", "#16865B", "#8C734B", "#D8C18A", "#D9534F", "#4A6B5D"]
     colors = [palette[idx % len(palette)] for idx in range(len(labels))]
     fig = go.Figure(
         data=[
@@ -495,7 +495,7 @@ def build_portfolio_allocation_chart(holdings: Sequence[EvaluatedHolding]) -> go
                 labels=labels,
                 values=values,
                 hole=0.58,
-                marker=dict(colors=colors, line=dict(color="#06080B", width=2)),
+                marker=dict(colors=colors, line=dict(color="#FAF9F6", width=2)),
                 textinfo="label+percent",
                 textfont=dict(color=_TEXT_BRIGHT, size=11, family="JetBrains Mono, monospace"),
                 hovertemplate="%{label}<br>Value: %{value:,.2f}<br>Weight: %{percent}<extra></extra>",
@@ -630,7 +630,7 @@ def build_ensemble_weights_chart(rf_weight: float, lstm_weight: float) -> go.Fig
             marker=dict(color=[_CYAN, _GREEN]),
             text=[f"{rf_weight * 100:.1f}%", f"{lstm_weight * 100:.1f}%"],
             textposition="auto",
-            textfont=dict(color="#04120A", size=12, family="JetBrains Mono, monospace"),
+            textfont=dict(color="#FFFFFF", size=12, family="JetBrains Mono, monospace"),
             hovertemplate="%{y}: %{x:.1f}% weight<extra></extra>",
         )
     )

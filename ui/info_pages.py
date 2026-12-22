@@ -42,7 +42,7 @@ def render_about_page() -> None:
         with cols[idx % 3]:
             st.markdown(
                 f'<div class="ss-bento-card ss-delay-{idx % 4}" style="min-height:112px; margin-bottom:0.55rem;">'
-                f'<div class="ss-company-name" style="color:#10B981;">{title}</div>'
+                f'<div class="ss-company-name" style="color:#9E7D34;">{title}</div>'
                 f'<div class="ss-company-sector">{desc}</div>'
                 f'</div>',
                 unsafe_allow_html=True,
@@ -53,7 +53,7 @@ def render_about_page() -> None:
         st.markdown(
             '<div class="ss-bento-card">'
             '<div class="ss-kpi-label">Supported Companies</div>'
-            '<ul style="margin:0.45rem 0 0 1.1rem; color:#CBD5E1; line-height:1.8;">'
+            '<ul style="margin:0.45rem 0 0 1.1rem; color:#4E4B45; line-height:1.8;">'
             '<li><strong>Reliance Industries</strong> (<code>RELIANCE.NS</code>)</li>'
             '<li><strong>Tata Consultancy Services</strong> (<code>TCS.NS</code>)</li>'
             '<li><strong>Infosys</strong> (<code>INFY.NS</code>)</li>'
@@ -65,7 +65,7 @@ def render_about_page() -> None:
         st.markdown(
             '<div class="ss-bento-card">'
             '<div class="ss-kpi-label">Technologies Used</div>'
-            '<ul style="margin:0.45rem 0 0 1.1rem; color:#CBD5E1; line-height:1.7;">'
+            '<ul style="margin:0.45rem 0 0 1.1rem; color:#4E4B45; line-height:1.7;">'
             '<li>Python &amp; Streamlit (application &amp; UI)</li>'
             '<li>SQLite (users, prices, forecasts, portfolio, logs, enquiries)</li>'
             '<li>Random Forest (scikit-learn) &amp; LSTM (TensorFlow / Keras)</li>'
@@ -132,7 +132,7 @@ def render_contact_page() -> None:
         st.markdown(
             '<div class="ss-bento-card">'
             '<div class="ss-kpi-label">Contact Information (Placeholders)</div>'
-            '<p style="color:#CBD5E1; font-size:0.88rem; line-height:1.8; margin:0.4rem 0 0;">'
+            '<p style="color:#4E4B45; font-size:0.88rem; line-height:1.8; margin:0.4rem 0 0;">'
             '<strong>Email:</strong> <em>[To be provided]</em><br>'
             '<strong>Phone:</strong> <em>[To be provided]</em><br>'
             '<strong>Location:</strong> <em>[To be provided]</em>'
@@ -178,7 +178,7 @@ def render_privacy_page() -> None:
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="ss-bento-card" style="line-height:1.7; color:#CBD5E1;">'
+        '<div class="ss-bento-card" style="line-height:1.7; color:#4E4B45;">'
         '<h4 style="margin-top:0;">Information Collected</h4>'
         '<p>If you create an account, StockScope stores your username, optional email, role, and a salted <code>scrypt</code> password hash. '
         'If you use My Portfolio, your entered holdings, budget, and risk profile are saved locally. '
@@ -205,7 +205,7 @@ def render_terms_page() -> None:
         unsafe_allow_html=True,
     )
     st.markdown(
-        '<div class="ss-bento-card" style="line-height:1.7; color:#CBD5E1;">'
+        '<div class="ss-bento-card" style="line-height:1.7; color:#4E4B45;">'
         '<h4 style="margin-top:0;">Educational Use Only</h4>'
         '<p>StockScope is an academic CSE mini-project built for learning and demonstration. '
         'Nothing displayed on this platform constitutes registered financial, legal, tax, or investment advice.</p>'
@@ -228,8 +228,8 @@ def render_footer() -> str | None:
         '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">'
         '<div style="display:flex; align-items:center; gap:0.65rem;">'
         '<div class="ss-logo-badge" style="width:28px; height:28px; font-size:0.78rem;">SS</div>'
-        '<div><strong style="color:#F1F5F9; font-size:0.9rem;">StockScope</strong>'
-        '<span style="color:#94A3B8; font-size:0.8rem;"> · AI-powered stock analysis, forecasting &amp; decision support</span></div>'
+        '<div><strong style="color:#252525; font-size:0.9rem;">StockScope</strong>'
+        '<span style="color:#77736B; font-size:0.8rem;"> · AI-powered stock analysis, forecasting &amp; decision support</span></div>'
         '</div>'
         '<span style="color:#64748B; font-size:0.78rem;">© 2026 StockScope · Educational prototype only</span>'
         '</div></div>',

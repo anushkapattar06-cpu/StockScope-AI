@@ -37,7 +37,7 @@ def render_auth_page(
             f'<div class="ss-auth-card" style="max-width:100%; margin:0.6rem 0 0.8rem;">'
             f'<div class="ss-eyebrow" style="margin-bottom:0.45rem;">● Secure Account Access</div>'
             f'<h2 style="margin:0 0 0.35rem; font-size:1.45rem;">Welcome to StockScope</h2>'
-            f'<p style="margin:0; color:#94A3B8; font-size:0.9rem;">{subtitle}</p>'
+            f'<p style="margin:0; color:#77736B; font-size:0.9rem;">{subtitle}</p>'
             f'</div>',
             unsafe_allow_html=True,
         )

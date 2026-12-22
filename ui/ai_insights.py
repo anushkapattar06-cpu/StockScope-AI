@@ -50,7 +50,7 @@ def _render_ai_workspace(bundle: dict[str, Any] | None) -> None:
     """Render an inline, full-featured Gemini AI chat & insights workspace."""
     gemini_ready = is_gemini_configured()
     badge_text = "Gemini Live Connected" if gemini_ready else "Grounded Local Fallback"
-    badge_color = "#10B981" if gemini_ready else "#F59E0B"
+    badge_color = "#16865B" if gemini_ready else "#C5A253"
 
     active_company = (bundle or {}).get("name") or "All Supported Companies"
     active_ticker = (bundle or {}).get("ticker") or ""
@@ -163,9 +163,9 @@ def _render_financial_explanations(bundle: dict[str, Any] | None) -> None:
             st.markdown(
                 f"""
                 <div class="ss-card ss-animate" style="margin-bottom:0.8rem;">
-                    <div style="font-weight:700;color:#F8FAFC;margin-bottom:0.35rem;">{escape(title)}</div>
-                    <p style="font-size:0.88rem;color:#CBD5E1;margin:0 0 0.35rem 0;">{escape(definition)}</p>
-                    <p style="font-size:0.82rem;color:#10B981;margin:0;"><strong>Why it matters:</strong> {escape(why_it_matters)}</p>
+                    <div style="font-weight:700;color:#252525;margin-bottom:0.35rem;">{escape(title)}</div>
+                    <p style="font-size:0.88rem;color:#4E4B45;margin:0 0 0.35rem 0;">{escape(definition)}</p>
+                    <p style="font-size:0.82rem;color:#9E7D34;margin:0;"><strong>Why it matters:</strong> {escape(why_it_matters)}</p>
                 </div>
                 """,
                 unsafe_allow_html=True,

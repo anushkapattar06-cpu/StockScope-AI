@@ -7,50 +7,53 @@ from html import escape as html_escape
 import streamlit as st
 
 TERMINAL_PALETTE = {
-    "bg": "#0B0F14",
-    "surface": "#11161D",
-    "surface_alt": "#161C25",
-    "glass": "rgba(17, 22, 29, 0.92)",
-    "border": "rgba(148, 163, 184, 0.14)",
-    "border_strong": "rgba(148, 163, 184, 0.24)",
-    "text": "#F1F5F9",
-    "text_secondary": "#CBD5E1",
-    "muted": "#94A3B8",
-    "green": "#10B981",
-    "green_soft": "rgba(16, 185, 129, 0.12)",
-    "red": "#EF4444",
-    "red_soft": "rgba(239, 68, 68, 0.12)",
-    "amber": "#F59E0B",
-    "amber_soft": "rgba(245, 158, 11, 0.12)",
-    "cyan": "#38BDF8",
+    "bg": "#FAF9F6",
+    "surface": "#FFFFFF",
+    "surface_alt": "#F6F3EC",
+    "glass": "rgba(255, 255, 255, 0.94)",
+    "border": "#EAE4D8",
+    "border_strong": "#D8C18A",
+    "text": "#252525",
+    "text_secondary": "#4A4741",
+    "muted": "#77736B",
+    "green": "#16865B",
+    "green_soft": "rgba(22, 134, 91, 0.10)",
+    "red": "#D9534F",
+    "red_soft": "rgba(217, 83, 79, 0.10)",
+    "amber": "#C5A253",
+    "amber_soft": "rgba(197, 162, 83, 0.14)",
+    "cyan": "#D8C18A",
 }
 
 
 def inject_terminal_theme() -> None:
-    """Apply the Tabler / Dev21 Bento-inspired dark fintech theme globally."""
+    """Apply the luxury White + Champagne Gold fintech theme globally."""
     st.markdown(
         """
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
         :root {
-            color-scheme: dark;
-            --ss-bg: #0B0F14;
-            --ss-surface: #11161D;
-            --ss-surface-2: #161C25;
-            --ss-glass: rgba(17, 22, 29, 0.92);
-            --ss-border: rgba(148, 163, 184, 0.14);
-            --ss-border-hover: rgba(16, 185, 129, 0.42);
-            --ss-text: #F1F5F9;
-            --ss-text-dim: #CBD5E1;
-            --ss-muted: #94A3B8;
-            --ss-green: #10B981;
-            --ss-green-soft: rgba(16, 185, 129, 0.12);
-            --ss-red: #EF4444;
-            --ss-red-soft: rgba(239, 68, 68, 0.12);
-            --ss-amber: #F59E0B;
-            --ss-cyan: #38BDF8;
-            --ss-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+            color-scheme: light;
+            --ss-bg: #FAF9F6;
+            --ss-surface: #FFFFFF;
+            --ss-surface-2: #F7F4EC;
+            --ss-glass: rgba(255, 255, 255, 0.94);
+            --ss-border: #EAE4D8;
+            --ss-border-hover: #D8C18A;
+            --ss-text: #252525;
+            --ss-text-dim: #4E4B45;
+            --ss-muted: #77736B;
+            --ss-gold: #C5A253;
+            --ss-gold-soft: rgba(197, 162, 83, 0.13);
+            --ss-champagne: #D8C18A;
+            --ss-green: #16865B;
+            --ss-green-soft: rgba(22, 134, 91, 0.10);
+            --ss-red: #D9534F;
+            --ss-red-soft: rgba(217, 83, 79, 0.10);
+            --ss-amber: #B8892E;
+            --ss-cyan: #C5A253;
+            --ss-shadow: 0 4px 20px rgba(37, 37, 37, 0.05);
             --ss-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             --ss-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
@@ -69,9 +72,9 @@ def inject_terminal_theme() -> None:
         }
 
         [data-testid="stHeader"] {
-            background: rgba(6, 8, 11, 0.85) !important;
+            background: rgba(250, 249, 246, 0.90) !important;
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+            border-bottom: 1px solid #EAE4D8;
             height: 2.75rem !important;
         }
 
@@ -108,7 +111,7 @@ def inject_terminal_theme() -> None:
         .stApp textarea,
         .stApp div[data-baseweb="select"] > div,
         .stApp div[data-baseweb="input"] {
-            background-color: #0E131B !important;
+            background-color: #FFFFFF !important;
             color: var(--ss-text) !important;
             border: 1px solid var(--ss-border) !important;
             border-radius: 10px !important;
@@ -117,7 +120,7 @@ def inject_terminal_theme() -> None:
 
         .stApp input::placeholder,
         .stApp textarea::placeholder {
-            color: #6B7B93 !important;
+            color: #9A958B !important;
             opacity: 1 !important;
         }
 
@@ -125,57 +128,60 @@ def inject_terminal_theme() -> None:
         .stApp textarea:focus,
         .stApp div[data-baseweb="select"] > div:focus-within,
         .stApp div[data-baseweb="input"]:focus-within {
-            border-color: var(--ss-green) !important;
-            box-shadow: 0 0 0 1px rgba(0, 230, 118, 0.35) !important;
+            border-color: var(--ss-gold) !important;
+            box-shadow: 0 0 0 2px rgba(197, 162, 83, 0.22) !important;
         }
 
         [data-baseweb="popover"],
         [data-baseweb="menu"],
         [data-baseweb="select"] ul {
-            background: #0F151E !important;
+            background: #FFFFFF !important;
             color: var(--ss-text) !important;
-            border: 1px solid var(--ss-border-strong) !important;
+            border: 1px solid #EAE4D8 !important;
+            box-shadow: 0 10px 28px rgba(37, 37, 37, 0.08) !important;
         }
 
         [data-baseweb="menu"] li:hover,
         [data-baseweb="select"] [role="option"]:hover {
-            background: #17202C !important;
+            background: #FAF6EC !important;
         }
 
         /* Buttons */
         [data-testid="stBaseButton-primary"],
         [data-testid="stFormSubmitButton"] button {
-            background: #10B981 !important;
-            color: #052016 !important;
-            border: 1px solid #10B981 !important;
+            background: linear-gradient(135deg, #C5A253, #B48F3F) !important;
+            color: #FFFFFF !important;
+            border: 1px solid #C5A253 !important;
             border-radius: 10px !important;
             font-weight: 600 !important;
             font-size: 0.86rem !important;
             letter-spacing: -0.01em;
+            box-shadow: 0 3px 12px rgba(197, 162, 83, 0.22);
             transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
         }
 
         [data-testid="stBaseButton-primary"]:hover,
         [data-testid="stFormSubmitButton"] button:hover {
-            filter: brightness(1.07);
+            filter: brightness(1.05);
             transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+            box-shadow: 0 6px 18px rgba(197, 162, 83, 0.30);
         }
 
         [data-testid="stBaseButton-secondary"] {
-            background: #141A23 !important;
-            color: var(--ss-text-dim) !important;
-            border: 1px solid var(--ss-border) !important;
+            background: #FFFFFF !important;
+            color: var(--ss-text) !important;
+            border: 1px solid #EAE4D8 !important;
             border-radius: 10px !important;
             font-weight: 500 !important;
             font-size: 0.84rem !important;
-            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
         }
 
         [data-testid="stBaseButton-secondary"]:hover {
-            background: #1B2330 !important;
-            color: var(--ss-text) !important;
-            border-color: rgba(16, 185, 129, 0.35) !important;
+            background: #FAF6EC !important;
+            color: #252525 !important;
+            border-color: #D8C18A !important;
+            box-shadow: 0 3px 10px rgba(197, 162, 83, 0.10);
         }
 
         /* Metrics & Containers */
@@ -231,7 +237,7 @@ def inject_terminal_theme() -> None:
             background: var(--ss-surface) !important;
             border-color: var(--ss-border) !important;
             border-bottom-color: var(--ss-surface) !important;
-            box-shadow: inset 0 -2px 0 var(--ss-green);
+            box-shadow: inset 0 -2px 0 var(--ss-gold);
         }
 
         /* Top Navigation Shell */
@@ -241,10 +247,11 @@ def inject_terminal_theme() -> None:
             justify-content: space-between;
             padding: 0.65rem 1rem;
             margin-bottom: 1rem;
-            background: var(--ss-glass);
+            background: var(--ss-surface);
             backdrop-filter: blur(12px);
             border: 1px solid var(--ss-border);
             border-radius: 14px;
+            box-shadow: var(--ss-shadow);
         }
 
         .ss-brand {
@@ -259,9 +266,9 @@ def inject_terminal_theme() -> None:
             border-radius: 9px;
             display: grid;
             place-items: center;
-            background: rgba(0, 230, 118, 0.12);
-            border: 1px solid rgba(0, 230, 118, 0.38);
-            color: var(--ss-green);
+            background: linear-gradient(135deg, #FAF5E8, #F2E5C6);
+            border: 1px solid #D8C18A;
+            color: #9E7D34;
             font-family: var(--ss-mono);
             font-weight: 700;
             font-size: 0.9rem;
@@ -289,9 +296,9 @@ def inject_terminal_theme() -> None:
             gap: 0.45rem;
             padding: 0.32rem 0.7rem;
             border-radius: 999px;
-            background: rgba(15, 23, 35, 0.9);
-            border: 1px solid var(--ss-border);
-            color: var(--ss-text-dim);
+            background: #FAF9F6;
+            border: 1px solid #EAE4D8;
+            color: var(--ss-text);
             font-size: 0.74rem;
             font-weight: 500;
         }
@@ -300,26 +307,26 @@ def inject_terminal_theme() -> None:
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--ss-green);
-            box-shadow: 0 0 8px rgba(0, 230, 118, 0.75);
+            background: var(--ss-gold);
+            box-shadow: 0 0 8px rgba(197, 162, 83, 0.55);
         }
 
         /* Home Hero & Featured Company Cards */
         .ss-search-hero {
             padding: 2rem clamp(1.25rem, 3vw, 2.25rem) 1.5rem;
             margin-bottom: 1.25rem;
-            background: radial-gradient(circle at 85% 15%, rgba(0, 230, 118, 0.08), transparent 45%),
-                        var(--ss-glass);
-            backdrop-filter: blur(14px);
+            background: radial-gradient(circle at 85% 15%, rgba(216, 193, 138, 0.20), transparent 45%),
+                        var(--ss-surface);
             border: 1px solid var(--ss-border);
             border-radius: 18px;
+            box-shadow: var(--ss-shadow);
         }
 
         .ss-eyebrow {
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            color: var(--ss-green);
+            color: #9E7D34;
             font-family: var(--ss-mono);
             font-size: 0.72rem;
             font-weight: 600;
@@ -355,7 +362,7 @@ def inject_terminal_theme() -> None:
         }
 
         .ss-featured-card:hover {
-            border-color: rgba(0, 230, 118, 0.42);
+            border-color: #D8C18A;
             background: var(--ss-surface-2);
             transform: translateY(-2px);
         }
@@ -372,9 +379,9 @@ def inject_terminal_theme() -> None:
             font-family: var(--ss-mono);
             font-size: 0.73rem;
             font-weight: 600;
-            color: var(--ss-green);
-            background: var(--ss-green-soft);
-            border: 1px solid rgba(0, 230, 118, 0.25);
+            color: #8E6D25;
+            background: rgba(216, 193, 138, 0.20);
+            border: 1px solid #D8C18A;
             padding: 0.18rem 0.48rem;
             border-radius: 6px;
         }
@@ -470,13 +477,13 @@ def inject_terminal_theme() -> None:
         .ss-delta-pill.pos {
             color: var(--ss-green);
             background: var(--ss-green-soft);
-            border: 1px solid rgba(0, 230, 118, 0.28);
+            border: 1px solid rgba(22, 134, 91, 0.28);
         }
 
         .ss-delta-pill.neg {
             color: var(--ss-red);
             background: var(--ss-red-soft);
-            border: 1px solid rgba(255, 77, 109, 0.28);
+            border: 1px solid rgba(217, 83, 79, 0.28);
         }
 
         .ss-kpi-grid {
@@ -556,30 +563,30 @@ def inject_terminal_theme() -> None:
         .ss-badge-green {
             color: var(--ss-green);
             background: var(--ss-green-soft);
-            border: 1px solid rgba(0, 230, 118, 0.28);
+            border: 1px solid rgba(22, 134, 91, 0.28);
         }
 
         .ss-badge-red {
             color: var(--ss-red);
             background: var(--ss-red-soft);
-            border: 1px solid rgba(255, 77, 109, 0.28);
+            border: 1px solid rgba(217, 83, 79, 0.28);
         }
 
         .ss-badge-amber {
-            color: var(--ss-amber);
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.28);
+            color: #9E7D34;
+            background: rgba(216, 193, 138, 0.20);
+            border: 1px solid #D8C18A;
         }
 
         .ss-badge-muted {
             color: var(--ss-muted);
-            background: rgba(148, 163, 184, 0.09);
+            background: #FAF9F6;
             border: 1px solid var(--ss-border);
         }
 
         .ss-unavailable-box {
-            background: rgba(15, 20, 28, 0.9);
-            border: 1px dashed rgba(245, 158, 11, 0.35);
+            background: #FAF9F6;
+            border: 1px dashed #D8C18A;
             border-radius: 12px;
             padding: 0.9rem 1.05rem;
             color: var(--ss-text-dim);
@@ -603,8 +610,8 @@ def inject_terminal_theme() -> None:
 
         [class*="st-key-step_nav_"] button:hover {
             transform: translateY(-2px) !important;
-            border-color: rgba(16, 185, 129, 0.55) !important;
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16) !important;
+            border-color: #C5A253 !important;
+            box-shadow: 0 6px 18px rgba(197, 162, 83, 0.16) !important;
         }
 
         /* Floating AI Chatbot Button + Drawer */
@@ -617,14 +624,14 @@ def inject_terminal_theme() -> None:
         }
 
         .st-key-stockscope_chat_fab button {
-            background: #10B981 !important;
-            color: #052016 !important;
-            border: 1px solid rgba(16, 185, 129, 0.85) !important;
+            background: linear-gradient(135deg, #C5A253, #B48F3F) !important;
+            color: #FFFFFF !important;
+            border: 1px solid #C5A253 !important;
             border-radius: 999px !important;
             padding: 0.52rem 1.05rem !important;
             font-weight: 700 !important;
             font-size: 0.83rem !important;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28), 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+            box-shadow: 0 8px 24px rgba(197, 162, 83, 0.32), 0 4px 12px rgba(37, 37, 37, 0.12) !important;
         }
 
         .st-key-stockscope_chat_drawer {
@@ -635,17 +642,17 @@ def inject_terminal_theme() -> None:
             max-height: calc(100vh - 115px) !important;
             overflow-y: auto !important;
             z-index: 9998 !important;
-            background: rgba(11, 15, 22, 0.98) !important;
+            background: rgba(255, 255, 255, 0.98) !important;
             backdrop-filter: blur(18px) !important;
-            border: 1px solid rgba(148, 163, 184, 0.24) !important;
+            border: 1px solid #D8C18A !important;
             border-radius: 18px !important;
             padding: 0.85rem 0.95rem 1.05rem !important;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
+            box-shadow: 0 24px 60px rgba(37, 37, 37, 0.16) !important;
         }
 
         .st-key-stockscope_chat_drawer [data-testid="stChatMessage"] {
-            background: rgba(17, 23, 32, 0.88) !important;
-            border: 1px solid rgba(148, 163, 184, 0.12) !important;
+            background: #FAF9F6 !important;
+            border: 1px solid #EAE4D8 !important;
             border-radius: 12px !important;
             padding: 0.5rem 0.68rem !important;
         }
@@ -675,14 +682,14 @@ def inject_terminal_theme() -> None:
         }
 
         .ss-bento-card:hover {
-            border-color: rgba(16, 185, 129, 0.36);
+            border-color: #D8C18A;
             background: var(--ss-surface-2);
             transform: translateY(-1px);
         }
 
         .ss-bento-card.highlight {
-            border-color: rgba(16, 185, 129, 0.34);
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), rgba(17, 22, 29, 0.98));
+            border-color: #D8C18A;
+            background: linear-gradient(160deg, rgba(216, 193, 138, 0.16), #FFFFFF);
         }
 
         .ss-bento-grid-2 {
@@ -703,15 +710,15 @@ def inject_terminal_theme() -> None:
         }
 
         .ss-bento-card.risk-low {
-            border-color: rgba(0, 230, 118, 0.38);
+            border-color: rgba(22, 134, 91, 0.38);
         }
 
         .ss-bento-card.risk-mod {
-            border-color: rgba(245, 158, 11, 0.42);
+            border-color: #D8C18A;
         }
 
         .ss-bento-card.risk-high {
-            border-color: rgba(255, 77, 109, 0.45);
+            border-color: rgba(217, 83, 79, 0.45);
         }
 
         .ss-step-num {
@@ -720,9 +727,9 @@ def inject_terminal_theme() -> None:
             height: 28px;
             place-items: center;
             border-radius: 8px;
-            background: var(--ss-green-soft);
-            border: 1px solid rgba(0, 230, 118, 0.32);
-            color: var(--ss-green);
+            background: linear-gradient(135deg, #FAF5E8, #F2E5C6);
+            border: 1px solid #D8C18A;
+            color: #9E7D34;
             font-family: var(--ss-mono);
             font-size: 0.78rem;
             font-weight: 700;
@@ -739,21 +746,22 @@ def inject_terminal_theme() -> None:
             padding: 1.4rem 1.6rem;
             margin-bottom: 1rem;
             border: 1px solid var(--ss-border);
+            box-shadow: var(--ss-shadow);
         }
 
         .ss-rec-banner.buy {
-            background: radial-gradient(circle at 85% 20%, rgba(0, 230, 118, 0.16), transparent 55%), #0B1211;
-            border-color: rgba(0, 230, 118, 0.42);
+            background: radial-gradient(circle at 85% 20%, rgba(22, 134, 91, 0.10), transparent 55%), #FFFFFF;
+            border-color: rgba(22, 134, 91, 0.36);
         }
 
         .ss-rec-banner.sell {
-            background: radial-gradient(circle at 85% 20%, rgba(255, 77, 109, 0.16), transparent 55%), #140C10;
-            border-color: rgba(255, 77, 109, 0.42);
+            background: radial-gradient(circle at 85% 20%, rgba(217, 83, 79, 0.10), transparent 55%), #FFFFFF;
+            border-color: rgba(217, 83, 79, 0.36);
         }
 
         .ss-rec-banner.hold {
-            background: radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.14), transparent 55%), #13110C;
-            border-color: rgba(245, 158, 11, 0.4);
+            background: radial-gradient(circle at 85% 20%, rgba(216, 193, 138, 0.24), transparent 55%), #FFFFFF;
+            border-color: #D8C18A;
         }
 
         .ss-rec-label {
@@ -765,7 +773,7 @@ def inject_terminal_theme() -> None:
 
         .ss-rec-label.buy { color: var(--ss-green); }
         .ss-rec-label.sell { color: var(--ss-red); }
-        .ss-rec-label.hold { color: var(--ss-amber); }
+        .ss-rec-label.hold { color: #9E7D34; }
 
         @media (max-width: 960px) {
             .ss-bento-grid-3, .ss-bento-grid-4 {
@@ -814,11 +822,11 @@ def inject_terminal_theme() -> None:
         @keyframes ss-fab-float {
             0%, 100% {
                 transform: translateY(0);
-                box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28), 0 0 0 0 rgba(16, 185, 129, 0.38);
+                box-shadow: 0 8px 24px rgba(197, 162, 83, 0.30), 0 0 0 0 rgba(197, 162, 83, 0.36);
             }
             50% {
                 transform: translateY(-5px);
-                box-shadow: 0 14px 30px rgba(16, 185, 129, 0.36), 0 0 0 9px rgba(16, 185, 129, 0);
+                box-shadow: 0 14px 30px rgba(197, 162, 83, 0.38), 0 0 0 9px rgba(197, 162, 83, 0);
             }
         }
 
@@ -888,9 +896,9 @@ def inject_terminal_theme() -> None:
 
         .ss-bento-card:hover,
         .ss-kpi-cell:hover {
-            transform: translateY(-5px) !important;
-            border-color: rgba(16, 185, 129, 0.55) !important;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44), 0 0 22px rgba(16, 185, 129, 0.18) !important;
+            transform: translateY(-4px) !important;
+            border-color: #C5A253 !important;
+            box-shadow: 0 12px 28px rgba(37, 37, 37, 0.08), 0 0 18px rgba(197, 162, 83, 0.16) !important;
         }
 
         /* 4. Tactile button hover & click feedback */
@@ -916,7 +924,7 @@ def inject_terminal_theme() -> None:
             bottom: 3px;
             height: 2px;
             border-radius: 99px;
-            background: rgba(5, 32, 22, 0.7);
+            background: rgba(255, 255, 255, 0.85);
             transform-origin: center;
             animation: ss-nav-indicator 0.42s cubic-bezier(0.22, 1, 0.36, 1) both !important;
         }
@@ -929,7 +937,7 @@ def inject_terminal_theme() -> None:
         .st-key-stockscope_chat_fab button:hover {
             animation: none !important;
             transform: translateY(-4px) scale(1.03) !important;
-            box-shadow: 0 14px 32px rgba(16, 185, 129, 0.40) !important;
+            box-shadow: 0 14px 32px rgba(197, 162, 83, 0.42) !important;
         }
 
         @keyframes ss-drawer-in {
@@ -941,9 +949,9 @@ def inject_terminal_theme() -> None:
             animation: ss-drawer-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both !important;
         }
 
-        /* Glassmorphic Bento cards */
+        /* Glassmorphic Champagne Bento cards */
         .ss-bento-card.highlight {
-            background: linear-gradient(160deg, rgba(16, 185, 129, 0.08), rgba(17, 22, 29, 0.78)) !important;
+            background: linear-gradient(160deg, rgba(216, 193, 138, 0.16), rgba(255, 255, 255, 0.96)) !important;
             backdrop-filter: blur(12px) !important;
             -webkit-backdrop-filter: blur(12px) !important;
         }
@@ -970,9 +978,9 @@ def inject_terminal_theme() -> None:
             gap: 0.45rem;
             padding: 0.45rem 0.72rem;
             border-radius: 10px;
-            background: rgba(17, 22, 29, 0.92);
-            border: 1px solid rgba(148, 163, 184, 0.14);
-            color: #94A3B8;
+            background: #FAF9F6;
+            border: 1px solid #EAE4D8;
+            color: #77736B;
             font-size: 0.78rem;
             margin: 0.25rem 0;
         }
@@ -987,7 +995,7 @@ def inject_terminal_theme() -> None:
             width: 5px;
             height: 5px;
             border-radius: 50%;
-            background: #10B981;
+            background: #C5A253;
             animation: ss-dot-bounce 1.2s ease-in-out infinite;
         }
 
@@ -1005,12 +1013,12 @@ def inject_terminal_theme() -> None:
         .ss-skeleton-card {
             height: 112px;
             border-radius: 16px;
-            border: 1px solid rgba(148, 163, 184, 0.10);
+            border: 1px solid #EAE4D8;
             background: linear-gradient(
                 90deg,
-                rgba(17, 22, 29, 0.96) 20%,
-                rgba(30, 39, 52, 0.96) 50%,
-                rgba(17, 22, 29, 0.96) 80%
+                #FFFFFF 20%,
+                #F7F3E9 50%,
+                #FFFFFF 80%
             );
             background-size: 220% 100%;
             animation: ss-shimmer 1.6s ease-in-out infinite;
@@ -1020,10 +1028,10 @@ def inject_terminal_theme() -> None:
         .ss-search-hero {
             background: linear-gradient(
                 125deg,
-                #11161D 0%,
-                #0F1D1B 38%,
-                #11161D 68%,
-                #131A24 100%
+                #FFFFFF 0%,
+                #FAF6EC 38%,
+                #FFFFFF 68%,
+                #F6F1E4 100%
             ) !important;
             background-size: 240% 240% !important;
             animation: ss-hero-gradient 18s ease infinite, ss-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both !important;
@@ -1153,9 +1161,9 @@ def render_animated_kpi_card(
     height: {height - 4}px;
     padding: 14px 16px;
     border-radius: 16px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    background: #11161D;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+    border: 1px solid #EAE4D8;
+    background: #FFFFFF;
+    box-shadow: 0 4px 20px rgba(37, 37, 37, 0.05);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1164,27 +1172,27 @@ def render_animated_kpi_card(
   }}
   .kpi:hover {{
     transform: translateY(-4px);
-    border-color: rgba(16, 185, 129, 0.55);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 18px rgba(16, 185, 129, 0.18);
+    border-color: #C5A253;
+    box-shadow: 0 12px 26px rgba(37, 37, 37, 0.08), 0 0 16px rgba(197, 162, 83, 0.16);
   }}
   .top {{ display: flex; justify-content: space-between; align-items: center; gap: 6px; }}
-  .label {{ color: #94A3B8; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }}
+  .label {{ color: #77736B; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }}
   .kpi-badge {{
     font-family: "JetBrains Mono", ui-monospace, monospace;
     font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
-    color: #CBD5E1; background: rgba(148, 163, 184, 0.12);
+    color: #77736B; background: #FAF9F6; border: 1px solid #EAE4D8;
   }}
-  .kpi-badge.pos {{ color: #10B981; background: rgba(16, 185, 129, 0.14); }}
-  .kpi-badge.neg {{ color: #EF4444; background: rgba(239, 68, 68, 0.14); }}
+  .kpi-badge.pos {{ color: #16865B; background: rgba(22, 134, 91, 0.10); border-color: rgba(22, 134, 91, 0.25); }}
+  .kpi-badge.neg {{ color: #D9534F; background: rgba(217, 83, 79, 0.10); border-color: rgba(217, 83, 79, 0.25); }}
   .val {{
-    color: #F1F5F9;
+    color: #252525;
     font-family: "JetBrains Mono", ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
     font-size: 21px; font-weight: 700; letter-spacing: -0.02em;
   }}
-  .val.pos {{ color: #10B981; }}
-  .val.neg {{ color: #EF4444; }}
-  .sub {{ color: #94A3B8; font-size: 11.5px; }}
+  .val.pos {{ color: #16865B; }}
+  .val.neg {{ color: #D9534F; }}
+  .sub {{ color: #77736B; font-size: 11.5px; }}
   @keyframes kpiUp {{
     from {{ opacity: 0; transform: translateY(24px); }}
     to   {{ opacity: 1; transform: translateY(0); }}

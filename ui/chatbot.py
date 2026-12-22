@@ -196,8 +196,8 @@ def render_floating_chatbot(public_mode: bool = False) -> None:
                 st.markdown(
                     f"""
                     <div style="display:flex; align-items:center; gap:0.45rem; white-space:nowrap;">
-                      <span style="display:inline-grid; width:20px; height:20px; place-items:center; border-radius:50%; background:rgba(16,185,129,0.16); color:#34D399; font-size:0.75rem; box-shadow:0 0 12px rgba(16,185,129,0.5);">✦</span>
-                      <strong style="color:#F8FAFC; font-size:0.93rem;">StockScope AI</strong>
+                      <span style="display:inline-grid; width:20px; height:20px; place-items:center; border-radius:50%; background:rgba(216,193,138,0.28); color:#9E7D34; font-size:0.75rem; border:1px solid #D8C18A;">✦</span>
+                      <strong style="color:#252525; font-size:0.93rem;">StockScope AI</strong>
                       {mode_badge}
                     </div>
                     """,

@@ -100,7 +100,7 @@ def render_comparison_page() -> None:
         return
 
     # Normalized historical performance chart
-    palette = ["#10B981", "#38BDF8", "#F59E0B", "#A78BFA"]
+    palette = ["#C5A253", "#16865B", "#77736B", "#D9534F"]
     fig_ret = go.Figure()
     for idx, (sym, df) in enumerate(histories.items()):
         tail = df["Close"].tail(lookback_days)
